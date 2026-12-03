@@ -246,26 +246,16 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
               <p className="text-sm text-[#5A2B82] font-medium">{mod.takeaway}</p>
             </div>
 
-            {import.meta.env.VITE_CLOUD_BASE_URL ? (
-              <a
-                href={getMediaUrl(MEDIA_MANIFEST.cloudFiles.playbookPdf)}
-                target="_blank"
-                rel="noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#3E1A5E] to-[#7E22CE] text-white text-xs font-bold shadow-sm hover:opacity-95"
-              >
-                <Download className="w-4 h-4" />
-                Playbook Guide (.PDF)
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#3E1A5E] to-[#7E22CE] text-white text-xs font-bold shadow-sm hover:opacity-95 cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                Playbook Guide (.PDF)
-              </button>
-            )}
+            <a
+              href={getMediaUrl(MEDIA_MANIFEST.cloudFiles.playbookPdf)}
+              target="_blank"
+              rel="noreferrer"
+              download
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#3E1A5E] to-[#7E22CE] text-white text-xs font-bold shadow-sm hover:opacity-95"
+            >
+              <Download className="w-4 h-4" />
+              Playbook Guide (.PDF)
+            </a>
           </div>
 
           {/* Section 1: Pedagogical Framing & Core Teaching (PASI style) */}
@@ -552,26 +542,26 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
               Resources &amp; Live Zoom Sessions
             </div>
             <div className="space-y-2">
-              {import.meta.env.VITE_CLOUD_BASE_URL ? (
-                <a
-                  href={getMediaUrl(MEDIA_MANIFEST.cloudFiles.curriculumPdf)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#FBF7EC] border border-[#EFE3C4] hover:border-[#3E1A5E] text-xs font-semibold text-[#3E1A5E]"
-                >
-                  <span>[OZC] Licensing Curriculum.pdf</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#B8961E]" />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onOpenAssessment}
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#FBF7EC] border border-[#EFE3C4] hover:border-[#3E1A5E] text-xs font-semibold text-[#3E1A5E] cursor-pointer"
-                >
-                  <span>7 F’s Assessment &amp; Blueprint</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#B8961E]" />
-                </button>
-              )}
+              <a
+                href={getMediaUrl(MEDIA_MANIFEST.cloudFiles.curriculumPdf)}
+                target="_blank"
+                rel="noreferrer"
+                download
+                className="flex items-center justify-between p-2.5 rounded-xl bg-[#FBF7EC] border border-[#EFE3C4] hover:border-[#3E1A5E] text-xs font-semibold text-[#3E1A5E]"
+              >
+                <span>[OZC] Licensing Curriculum.pdf</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#B8961E]" />
+              </a>
+              <a
+                href={getMediaUrl(MEDIA_MANIFEST.cloudFiles.playbookCoverPdf)}
+                target="_blank"
+                rel="noreferrer"
+                download
+                className="flex items-center justify-between p-2.5 rounded-xl bg-[#FBF7EC] border border-[#EFE3C4] hover:border-[#3E1A5E] text-xs font-semibold text-[#3E1A5E]"
+              >
+                <span>7 F’s Book &amp; Playbook Cover (.PDF)</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#B8961E]" />
+              </a>
               {mod.zoomSessions.map((z, i) => (
                 <div
                   key={i}

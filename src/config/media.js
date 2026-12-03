@@ -1,10 +1,11 @@
 /**
  * Cloud OIDANEOS & YouTube Replay Configuration
  * ---------------------------------------------
- * All source documents and downloadable assets are stored flat inside:
- *   cloud.oidaneos.com -> /outliers-zone-caribbean/
+ * Public Nextcloud WebDAV endpoint for the shared folder:
+ *   https://cloud.oidaneos.com/s/p5RLPeQLJ7eTB2Y
  *
- * Set VITE_CLOUD_BASE_URL in Coolify / .env to the public Nextcloud share URL.
+ * All files are served directly with 200 OK (application/pdf) via:
+ *   https://cloud.oidaneos.com/public.php/dav/files/p5RLPeQLJ7eTB2Y/<filename>
  */
 
 export const YOUTUBE_REPLAY_ID = 'zviWws9NIMw';
@@ -13,7 +14,7 @@ export const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_REPLAY
 
 export const CLOUD_BASE_URL =
   import.meta.env.VITE_CLOUD_BASE_URL ||
-  'https://cloud.oidaneos.com/outliers-zone-caribbean';
+  'https://cloud.oidaneos.com/public.php/dav/files/p5RLPeQLJ7eTB2Y';
 
 export function getMediaUrl(filename) {
   if (!filename) return null;
@@ -23,9 +24,8 @@ export function getMediaUrl(filename) {
 }
 
 export const MEDIA_MANIFEST = {
-  // Exact files uploaded in cloud.oidaneos.com/outliers-zone-caribbean
   cloudFiles: {
-    curriculumPdf: '[OZC] Licensing Curriculum.pdf',
+    curriculumPdf: '[OZC]  Licensing Curriculum.pdf',
     playbookCoverPdf: 'The 7 Fs to a Financially Fulfilling Legacy cover-1.PDF',
     playbookPdf: 'The 7 Fs to a Financially Fulfilling Legacy Playbook.PDF',
     assessmentDocx: '7 F ASSESSMENT from the implementation guide.docx',
@@ -50,7 +50,7 @@ export const MEDIA_MANIFEST = {
   },
   worksheets: {
     m3_fitness: 'The 7 Fs to a Financially Fulfilling Legacy Playbook.PDF',
-    m3_recovery: '[OZC] Licensing Curriculum.pdf',
+    m3_recovery: '[OZC]  Licensing Curriculum.pdf',
     m5_fire_roadmap: 'The 7 Fs to a Financially Fulfilling Legacy Playbook.PDF',
     m8_legacy_blueprint: 'The 7 Fs to a Financially Fulfilling Legacy Playbook.PDF',
   },

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ozc-purple: #3E1A5E;
+  --color-ozc-purple-dark: #2A1042;
+  --color-ozc-purple-light: #5A2B82;
+  --color-ozc-gold: #B8961E;
+  --color-ozc-gold-light: #D9B745;
+  --color-ozc-cream: #FBF7EC;
+  --color-ozc-sand: #EFE3C4;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FBF7EC;
+  color: #1E142B;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Kente-inspired border pattern matching Outliers Zone Caribbean book & playbook covers */
+.kente-strip {
+  background: repeating-linear-gradient(
+    90deg,
+    #3E1A5E 0px,
+    #3E1A5E 18px,
+    #B8961E 18px,
+    #B8961E 28px,
+    #8B1E24 28px,
+    #8B1E24 38px,
+    #1B5E3A 38px,
+    #1B5E3A 46px,
+    #FBF7EC 46px,
+    #FBF7EC 50px,
+    #B8961E 50px,
+    #B8961E 62px,
+    #3E1A5E 62px,
+    #3E1A5E 72px,
+    #1E142B 72px,
+    #1E142B 78px
+  );
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}

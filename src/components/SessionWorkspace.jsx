@@ -183,6 +183,41 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
               {isCompleted ? 'Module Completed' : 'Mark Module Complete'}
             </button>
           </div>
+
+          {/* Pedagogical Breakdown of the Video (PASI Replay style) */}
+          <div className="p-4 rounded-xl bg-[#FBF7EC] border border-[#EFE3C4] space-y-2.5">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B8961E]">
+                Video Pedagogical Summary · Athalyah Yisrael (Guyana)
+              </span>
+              <span className="text-[11px] font-semibold text-[#3E1A5E]">
+                Femina Feature · Outliers Zone Caribbean™
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-3 text-xs text-gray-700">
+              <div className="p-3 rounded-lg bg-white border border-[#EFE3C4] space-y-1">
+                <div className="font-bold text-[#3E1A5E]">1. Why Income Alone Fails</div>
+                <p className="leading-relaxed">
+                  Steady revenue (Fun Park Rentals, 2015) or even paying off debt once cannot fix
+                  daily cash-flow mismanagement without a structured stewardship system.
+                </p>
+              </div>
+              <div className="p-3 rounded-lg bg-white border border-[#EFE3C4] space-y-1">
+                <div className="font-bold text-[#3E1A5E]">2. Ending Paycheck-to-Paycheck</div>
+                <p className="leading-relaxed">
+                  Launched in 2018 (and CIC Americas Finalist 2019), OZC equips employees to
+                  replace financial stress with a 5-year asset &amp; retirement roadmap.
+                </p>
+              </div>
+              <div className="p-3 rounded-lg bg-white border border-[#EFE3C4] space-y-1">
+                <div className="font-bold text-[#3E1A5E]">3. Workplace Wellbeing Impact</div>
+                <p className="leading-relaxed">
+                  As highlighted at the National Library HR Conference (2024), financially secure
+                  ranks bring higher focus, lower absenteeism, and stronger retention.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Micro-Lessons Playlist */}

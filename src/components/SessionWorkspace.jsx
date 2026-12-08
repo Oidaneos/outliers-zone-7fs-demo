@@ -23,7 +23,7 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
   // Always start on Module 1 as requested ("Get Started -> Module 1")
   const [selectedMonth, setSelectedMonth] = useState(1);
   const [expandedMonth, setExpandedMonth] = useState(1);
-  const [lessonsOpenMobile, setLessonsOpenMobile] = useState(true);
+  const [lessonsOpen, setLessonsOpen] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   // Each module has clean sequential items: 'video-0', 'video-1', ..., 'playbook', 'guide', 'evaluation'
   const [activeItem, setActiveItem] = useState('video-0');
@@ -80,7 +80,7 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
     setSelectedMonth(monthNum);
     setExpandedMonth(monthNum);
     setActiveItem(itemId);
-    setLessonsOpenMobile(false); // Collapse menu on mobile so user focuses on 1 thing at a time
+    setLessonsOpen(false); // Collapse outline on both desktop & mobile so user focuses on 1 thing at a time
     setDraftRating(0);
     setDraftComment('');
   };
@@ -163,27 +163,26 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
   const estimatedNestEgg = annualFireTarget * 25;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT SIDEBAR: Clean Accordion Course Outline (inspired by reference mobile screenshot) */}
-        <aside className="lg:col-span-4 space-y-3">
-          {/* Mobile Accordion Toggle Header */}
-          <button
-            type="button"
-            onClick={() => setLessonsOpenMobile(!lessonsOpenMobile)}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#2A1042] text-white font-bold text-sm shadow-sm cursor-pointer lg:cursor-default"
-          >
-            <span className="flex items-center gap-2 text-[#D9B745] tracking-wide uppercase text-xs font-extrabold">
-              <List className="w-4 h-4" />
-              Lessons ({state.completedModules.length}/12 Modules)
-            </span>
-            <span className="lg:hidden text-xs text-purple-200">
-              {lessonsOpenMobile ? 'Hide' : 'Show'}
-            </span>
-          </button>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      {/* Unified Accordion Course Outline (Desktop & Mobile) */}
+      <section className="space-y-3">
+        <button
+          type="button"
+          onClick={() => setLessonsOpen(!lessonsOpen)}
+          className="w-full flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#2A1042] hover:bg-[#3E1A5E] text-white font-bold text-sm shadow-sm cursor-pointer transition-colors"
+        >
+          <span className="flex items-center gap-2 text-[#D9B745] tracking-wide uppercase text-xs font-extrabold">
+            <List className="w-4 h-4" />
+            Lessons · Module {mod.month} ({state.completedModules.length}/12 Completed)
+          </span>
+          <span className="text-xs text-purple-200 flex items-center gap-1">
+            {lessonsOpen ? 'Hide Lessons' : 'All Lessons'}
+            {lessonsOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          </span>
+        </button>
 
-          {/* Accordion List */}
-          <div className={`${lessonsOpenMobile ? 'block' : 'hidden'} lg:block space-y-2`}>
+        {lessonsOpen && (
+          <div className="space-y-2">
             {filteredModules.map((m) => {
               const isExpanded = expandedMonth === m.month || searchQuery.trim().length > 0;
               const modDone = state.completedModules.includes(m.month);
@@ -198,14 +197,14 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
                   <button
                     type="button"
                     onClick={() => setExpandedMonth(isExpanded ? null : m.month)}
-                    className={`w-full flex items-center justify-between px-4 py-3 text-left text-xs font-bold transition-colors cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-4 py-3 text-left text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       m.month === selectedMonth
                         ? 'bg-[#3E1A5E] text-[#D9B745]'
                         : 'bg-[#2A1042] text-white hover:bg-[#3E1A5E]'
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
-                      {modDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                      {modDone && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
                       <span className="truncate">
                         Module {m.month}: {m.title}
                       </span>
@@ -227,7 +226,7 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
                             key={item.id}
                             type="button"
                             onClick={() => selectLesson(m.month, item.id)}
-                            className={`w-full flex items-center justify-between px-4 py-3 text-left text-xs transition-colors cursor-pointer ${
+                            className={`w-full flex items-center justify-between px-4 py-3 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
                               isCurrent
                                 ? 'bg-[#FBF7EC] text-[#3E1A5E] font-bold border-l-4 border-[#B8961E]'
                                 : 'text-gray-700 hover:bg-[#FBF7EC]/60'
@@ -235,15 +234,15 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
                           >
                             <span className="flex items-center gap-2.5 min-w-0 pr-2">
                               {itemDone ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                               ) : item.type === 'video' ? (
-                                <PlayCircle className="w-3.5 h-3.5 text-[#3E1A5E]/60 shrink-0" />
+                                <PlayCircle className="w-4 h-4 text-[#3E1A5E]/60 shrink-0" />
                               ) : (
-                                <BookOpen className="w-3.5 h-3.5 text-[#B8961E] shrink-0" />
+                                <BookOpen className="w-4 h-4 text-[#B8961E] shrink-0" />
                               )}
                               <span className="truncate">{item.label}</span>
                             </span>
-                            <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                            <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
                           </button>
                         );
                       })}
@@ -253,7 +252,7 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
               );
             })}
 
-            {/* Search through course (exact match to reference) */}
+            {/* Search through course */}
             <div className="relative pt-1">
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 mt-0.5" />
               <input
@@ -261,14 +260,15 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search through course..."
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#DFCFA6] bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#3E1A5E]"
+                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#DFCFA6] bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3E1A5E]"
               />
             </div>
           </div>
-        </aside>
+        )}
+      </section>
 
-        {/* RIGHT MAIN AREA: One Single Focused Lesson / Step at a Time */}
-        <main className="lg:col-span-8 bg-white rounded-2xl border border-[#EFE3C4] p-5 sm:p-7 shadow-sm space-y-5">
+      {/* Single Focused Lesson View (Desktop & Mobile) */}
+      <main className="bg-white rounded-2xl border border-[#EFE3C4] p-5 sm:p-7 shadow-sm space-y-5">
           {/* Clean Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE3C4] pb-4">
             <div>
@@ -612,7 +612,6 @@ export default function SessionWorkspace({ state, onUpdate, onOpenAssessment }) 
             </button>
           </div>
         </main>
-      </div>
     </div>
   );
 }
